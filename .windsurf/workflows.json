@@ -1,0 +1,16 @@
+{
+  "workflows": [
+    {
+      "name": "Decision Day",
+      "prompt": "/decisao-hoje - Analisar demanda e preços com IA"
+    },
+    {
+      "name": "Health Check",
+      "prompt": "/health - Rodar testes e verificar dependências"
+    },
+    {
+      "name": "Deploy Ready",
+      "prompt": "/deploy - Preparar para produção"
+    }
+  ]
+}

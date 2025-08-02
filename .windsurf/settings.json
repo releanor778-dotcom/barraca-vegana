@@ -1,0 +1,10 @@
+{
+  "cascade.allowBackground": true,
+  "cascade.autoExecution": "auto",
+  "cascade.autoContinue": true,
+  "cascade.autoGenerateMemories": true,
+  "cascade.autoOpenEditedFiles": true,
+  "cascade.gitignoreAccess": true,
+  "cascade.sounds": true,
+  "search.maxWorkspaceFileCount": 10000
+}

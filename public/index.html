@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barraca Vegana - Controle de Estoque</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-green-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <div class="bg-green-600 text-white rounded-lg p-6 shadow-lg">
+                <h1 class="text-3xl font-bold mb-2">
+                    <i class="fas fa-leaf mr-2"></i>
+                    Barraca Vegana
+                </h1>
+                <p class="text-green-200">Sistema de Controle de Estoque & Importação NFe</p>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="flex justify-center mb-8">
+            <div class="bg-white rounded-lg shadow-md p-2">
+                <button id="tab-import" class="tab-btn active px-4 py-2 rounded-md mr-2">
+                    <i class="fas fa-file-import mr-2"></i>Importar XML
+                </button>
+                <button id="tab-estoque" class="tab-btn px-4 py-2 rounded-md mr-2">
+                    <i class="fas fa-boxes mr-2"></i>Estoque
+                </button>
+                <button id="tab-pratos" class="tab-btn px-4 py-2 rounded-md">
+                    <i class="fas fa-utensils mr-2"></i>Pratos
+                </button>
+            </div>
+        </nav>
+
+        <!-- Import XML Section -->
+        <div id="section-import" class="section active">
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-upload text-green-600 mr-2"></i>
+                    Importar Nota Fiscal (XML)
+                </h2>
+                
+                <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                    <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                    <p class="text-gray-600 mb-4">Arraste o arquivo XML da nota fiscal aqui ou clique para selecionar</p>
+                    <input type="file" id="xmlFile" accept=".xml" class="hidden">
+                    <button onclick="document.getElementById('xmlFile').click()" 
+                            class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+                        <i class="fas fa-folder-open mr-2"></i>
+                        Selecionar XML
+                    </button>
+                </div>
+
+                <div id="uploadStatus" class="mt-4 hidden">
+                    <div class="bg-blue-100 border-l-4 border-blue-500 p-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-spinner fa-spin mr-2"></i>
+                            <span>Processando arquivo...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="importResults" class="mt-6 hidden">
+                    <h3 class="text-lg font-semibold mb-3">Produtos Importados:</h3>
+                    <div id="productsList" class="space-y-2"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estoque Section -->
+        <div id="section-estoque" class="section hidden">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-boxes text-green-600 mr-2"></i>
+                    Estoque Atual
+                </h2>
+                
+                <div class="mb-4">
+                    <button onclick="loadEstoque()" 
+                            class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">
+                        <i class="fas fa-sync mr-2"></i>Atualizar Estoque
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="min-w-full table-auto">
+                        <thead>
+                            <tr class="bg-gray-100">
+                                <th class="px-4 py-2 text-left">SKU</th>
+                                <th class="px-4 py-2 text-left">Produto</th>
+                                <th class="px-4 py-2 text-left">Quantidade</th>
+                                <th class="px-4 py-2 text-left">Custo Unit.</th>
+                                <th class="px-4 py-2 text-left">Valor Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="estoqueTable" class="divide-y divide-gray-200">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pratos Section -->
+        <div id="section-pratos" class="section hidden">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-utensils text-green-600 mr-2"></i>
+                    Pratos & Cálculo de Custos
+                </h2>
+                
+                <div class="mb-4">
+                    <button onclick="loadPratos()" 
+                            class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">
+                        <i class="fas fa-calculator mr-2"></i>Atualizar Custos
+                    </button>
+                </div>
+
+                <div id="pratosList" class="space-y-4">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

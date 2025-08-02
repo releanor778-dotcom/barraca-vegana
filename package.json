@@ -1,0 +1,47 @@
+{
+  "name": "barraca-vegana",
+  "version": "1.0.0",
+  "description": "Sistema de cálculo de custos para barraca vegana",
+  "main": "src/server.ts",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "build": "tsc",
+    "test": "vitest",
+    "test:watch": "vitest --watch",
+    "snapshot:mem": "node scripts/snapshot-memory.js",
+    "db:reset": "prisma migrate reset --force && prisma db seed",
+    "lint:fix": "eslint . --fix"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@prisma/client": "^5.10.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "node-fetch": "^2.7.0",
+    "redis": "^4.6.12",
+    "uuid": "^9.0.1",
+    "xml2js": "^0.6.2"
+  },
+  "devDependencies": {
+    "@types/connect": "^3.4.38",
+    "@types/estree": "^1.0.8",
+    "@types/express": "^4.17.21",
+    "@types/json-schema": "^7.0.15",
+    "@types/node": "^20.19.9",
+    "@types/winston": "^2.4.4",
+    "@types/xml2js": "^0.4.14",
+    "@typescript-eslint/eslint-plugin": "^6.18.1",
+    "@typescript-eslint/parser": "^6.18.1",
+    "@vitest/coverage-istanbul": "^3.2.4",
+    "@vitest/coverage-v8": "^3.2.4",
+    "eslint": "^8.56.0",
+    "prisma": "^5.10.0",
+    "tsx": "^4.15.0",
+    "typescript": "^5.3.3",
+    "vitest": "^3.2.4",
+    "winston": "^3.17.0"
+  }
+}

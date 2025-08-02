@@ -1,0 +1,9 @@
+{
+  "rules": [
+    "Sempre usar Node 18+ antes de instalar pacotes",
+    "Nunca rodar npm install sem verificar node -v",
+    "Priorizar comandos locais antes de externos",
+    "Manter testes passando antes de commits",
+    "Usar IAdecisaoService para decisões de negócio"
+  ]
+}
